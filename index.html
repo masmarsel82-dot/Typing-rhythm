@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ritme Ketik</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="dot"></span>RITME<b>KETIK</b></div>
+    <div class="stat"><b id="score">0</b><span>skor</span></div>
+    <div class="stat opt"><b id="best">0</b><span>terbaik</span></div>
+    <div class="stat"><b id="level">1</b><span>level <i id="lvlsub">0/8</i></span></div>
+    <div class="stat"><b id="lives">♥♥♥</b><span>nyawa</span></div>
+    <div class="stat combo"><b id="combo">0</b><span>combo → fokus</span><div class="bar"><div id="fill"></div></div></div>
+    <div class="stat opt"><b id="acc">100%</b><span>akurasi</span></div>
+    <div class="stat opt"><b id="wpm">0</b><span>wpm</span></div>
+    <div class="stat" id="coopchip" hidden><b id="coopstat">0 • 0</b><span id="coopnames">kamu • partner</span></div>
+    <div id="beat" class="opt"><i></i><i></i><i></i><i></i></div>
+    <div class="tools">
+      <button id="pause" title="jeda (Esc)" aria-label="jeda">⏸</button>
+      <button id="mute" title="suara" aria-label="suara" aria-pressed="false">🔊</button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="game"></canvas>
+    <div id="banner"></div>
+    <div id="tutor" hidden>
+      <div id="tuttext"></div>
+      <div class="tutrow"><span id="tutdots"></span><button class="tutskip" data-act="tut-skip">Lewati ✕</button></div>
+    </div>
+    <div id="emotes" hidden>
+      <button data-act="emote" data-val="🔥">🔥</button>
+      <button data-act="emote" data-val="👍">👍</button>
+      <button data-act="emote" data-val="😱">😱</button>
+      <button data-act="emote" data-val="❤️">❤️</button>
+    </div>
+  </div>
+  <div id="typebar">
+    <div class="tb-left"><span id="buf"></span><span class="caret"></span><span id="hint">ketik kata yang jatuh…</span></div>
+    <div id="legend"><i class="lg bonus">×3 BONUS</i><i class="lg heal">♥ NYAWA</i><i class="lg bomb">✦ BOM</i></div>
+    <input id="inp" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off"
+      autocapitalize="none" spellcheck="false" aria-label="ketik kata di sini">
+  </div>
+  <div id="overlay"></div>
+  <div id="boot">
+    <div class="bootlogo">RITME<span>KETIK</span></div>
+    <div class="bootbar"><div id="bootfill"></div></div>
+    <div id="bootpct">0%</div>
+    <div id="boottip">menyiapkan kata…</div>
+  </div>
+</div>
+</body>
+</html>
